@@ -1,14 +1,189 @@
 \documentclass{book}
 \usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
 
-\title{discrete-mathematics-ii}
+\title{Discrete Mathematics II}
 \author{Jonah Benedicto}
 \date{September 2025}
+
+\graphicspath{{images/}}
 
 \begin{document}
 
 \maketitle
 
 \section*{Introduction}
+
+\tableofcontents
+
+\part{Basic Counting}
+
+\chapter{Selections}
+
+There are four different types of selections of r objects from a set of n objects:
+\begin{itemize}
+  \item ordered selections without repetition;
+  \begin{equation}
+    \frac{n!}{(n-r)!}
+  \end{equation}
+  \item ordered selections with repetition;
+  \begin{equation}
+    n^{r}
+  \end{equation}
+  \item unordered selections without repetition; and
+  \begin{equation}
+    \frac{n!}{(n-r)!r!} = \binom{n}{r}
+  \end{equation}
+  \item unordered selections with repetition.
+  \begin{equation}
+    \binom{n+r-1}{r}
+  \end{equation}
+\end{itemize}
+
+\newpage
+
+\section{Problems}
+
+\begin{enumerate}
+  \item Suppose that in a certain state, all number plates have three letters followed by three digits. How many different number plates are possible?
+  \item How many distinct arrangements are there of the vowels AEIOU?
+  \item How many distinct arrangments are there of the letters in the word BARBARA?
+  \item
+    \begin{enumerate}
+      \item Six friends would like to split up into two teams of three to play basketball on a half-court. In how many different ways can they do this?
+      \item If seven friends would like to split up into a group of three and a group of four, in how many ways can they do that?
+    \end{enumerate}
+  \item Consider the 7 people: Alice, Bob, Carl, David, Eve, Francis and George. In how many ways can 4 people be chosen from this group of 7, so that the group of 4 does not contain both Alice and Bob?
+  \item In how many ways can we pick three distinct 3-element subsets of a set S = \{a, b, c, d, e\} such that the union of the three subsets is S?
+  \item How many solutions ($x_1$, $x_2$, $x_3$) are there for the equation $x_1 + x_2 + x_3 = 12$ where:
+    \begin{enumerate}
+      \item $x_1$, $x_2$ and $x_3$ are positive integers?
+      \item $x_1$, $x_2$ and $x_3$ are non-negative integers?
+      \item $x_1 \ge -1$, $x_2 \ge 4$ and $x_3 \ge 1$ are integers?
+      \item $x_1 \ge 4$, $x_2 \ge 1$ and $x_3 \ge 8$ are integers?
+    \end{enumerate}
+  \item A bakery sells four kinds of bagels: plain, onion, garlic and poppyseed. In how many ways can you select a dozen bagels? (Assuming that the bakery has at least 12 of each type of bagel.)
+  
+\end{enumerate}
+
+\newpage
+
+\section{Solutions}
+
+\begin{enumerate}
+  \item $26^{3} \times 10^{3}$
+  \item $5!$
+  \item $\frac{7!}{2!3!2!} = \binom{7}{3} \binom{4}{2} \binom{2}{2}$
+  \item
+    \begin{enumerate}
+      \item $\frac{1}{2} \binom{6}{3}$
+      \item $\binom{7}{3} = \binom{7}{4}$
+    \end{enumerate}
+  \item $\binom{7}{4} - \binom{5}{2}$
+  \item $\binom{\binom{5}{3}}{3} - 5 \binom{\binom{4}{3}}{3}$
+  \item
+    \begin{enumerate}
+      \item $\binom{11}{2}$
+      \item $\binom{13 + 2 - 1}{2} = \binom{14}{2}$
+      \item $\binom{10}{2}$
+      \item $0$
+    \end{enumerate}
+  \item $\binom{13 + 3 -1}{3} = \binom{15}{3}$
+\end{enumerate}
+\chapter{Combinatorial Identities}
+
+Pascal's Triangle is a triangular array of numbers where the rows and entries are numbered starting from zero where row n and entry n has a value given by the binomial coefficient $\binom{n}{r}$ .
+
+\begin{center}
+$$1$$
+$$1 \quad 1$$
+$$1 \quad 2 \quad 1$$
+$$1 \quad 3 \quad 3 \quad 1$$
+$$1 \quad 4 \quad 6 \quad 4 \quad 6$$
+$$1 \quad 5 \quad 10 \quad 10 \quad 5 \quad 1$$
+$$1 \quad 6 \quad 15 \quad 20 \quad 15 \quad 6 \quad 1$$
+$$1 \quad 7 \quad 21 \quad 35 \quad 35 \quad 21 \quad 7 \quad 1$$
+$$1 \quad 8 \quad 28 \quad 56 \quad 70 \quad 56 \quad 28 \quad 8 \quad 1$$
+$$1 \quad 9 \quad 36 \quad 84 \quad 126 \quad 126 \quad 84 \quad 36 \quad 9 \quad 1$$
+$$1 \quad 10 \quad 45 \quad 120 \quad 210 \quad 252 \quad 210 \quad 120 \quad 45 \quad 10 \quad 1$$
+\end{center}
+
+\newpage
+
+For $r \ge 1$ and $n \ge 0$,
+\begin{equation}
+  \binom{n + 1}{r} = \binom{n}{r} + \binom{n}{r - 1}
+\end{equation}
+
+For $n \ge 0$ and $x, r \in \mathbb{R}$,
+\begin{equation}
+  (x + y)^{n} = \sum_{r = 0}^{n}{\binom{n}{r}x^{r}y^{n-r}}
+\end{equation}
+
+For $n \ge 0$,
+\begin{equation}
+  \sum_{r = 0}^{n}{\binom{n}{r}} = 2^{n}
+\end{equation}
+
+For $r \ge 1$ and $n \ge 0$,
+\begin{equation}
+  \binom{n}{r} = \sum_{i = 0}^{n - 1}{\binom{i}{r - 1}}
+\end{equation}
+
+For $n \ge 1$,
+\begin{equation}
+  \sum_{r=0}^{n}{(-1)^{r}\binom{n}{r}} = 0
+\end{equation}
+
+\newpage
+
+\section{Problems}
+
+\begin{enumerate}
+  \item Give a combinatorial proof that if n is a positive integer, then
+    $$\binom{2n}{2} = 2 \binom{n}{2} + n^{2}$$
+  \item Consider the integer lattice illustrated bellow and consider paths from the point (0,0) to the point (6,8) in which you are only allowed to take steps to the right or up.
+    \begin{enumerate}
+      \item How many distinct paths are there from (0,0) to (6,8) with unit steps up or to the right?
+      \item How many of the paths from part (a) pass through the point (2,2)?
+    \end{enumerate}
+    \begin{figure}[htp]
+      \centering
+      \includegraphics[width=4cm]{integer-lattice.jpg}
+    \end{figure}
+  \item For integers m, n and k with $1 \le k \le m \le n$,
+      $$\binom{n}{m} \binom{m}{k} = \binom{n}{k} \binom{n - k}{m - k}$$
+      \begin{enumerate}
+        \item Prove this identity using an algebraic proof.
+        \item Prove this identity using a combinatorial proof.
+      \end{enumerate}
+  \item For positive integers k, m, n
+    $$\binom{n + m}{k} = \sum_{i = 0}^{k}{\binom{n}{i}\binom{m}{k - i}}$$
+    Prove this identity using a combinatorial proof.
+  \item Prove that if n is a nonnegative integer, then
+    $$\binom{2n}{n} = \sum_{i = 0}^{n}{\binom{n}{i}^{2}}$$
+\end{enumerate}
+
+\newpage
+
+\section{Solutions}
+
+\begin{enumerate}
+  \item 
+  \item
+    \begin{enumerate}
+      \item 
+      \item 
+    \end{enumerate}
+  \item
+    \begin{enumerate}
+      \item 
+      \item 
+    \end{enumerate}
+  \item 
+  \item 
+\end{enumerate}
+
 
 \end{document}
